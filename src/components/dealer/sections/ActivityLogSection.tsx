@@ -124,8 +124,8 @@ const TEAM = [
 const QUICK_ACTIONS = [
   { icon: <AlertTriangle size={22} color="#fff" />, grad: "linear-gradient(135deg, #dc2626, #b91c1c)", bg: "linear-gradient(135deg, rgba(220,38,38,0.1), rgba(220,38,38,0.05))", border: "rgba(220,38,38,0.2)", title: "View Critical", titleColor: "#dc2626", sub: "8 need attention" },
   { icon: <Bell size={22} color="#fff" />, grad: "linear-gradient(135deg, #f59e0b, #d97706)", bg: "linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.05))", border: "rgba(245,158,11,0.2)", title: "View Alerts", titleColor: "#d97706", sub: "3 unacknowledged" },
-  { icon: <Download size={22} color="#fff" />, grad: "linear-gradient(135deg, #3b82f6, #1d4ed8)", bg: "#fff", border: "var(--border)", title: "Export Report", titleColor: "var(--text-primary)", sub: "Download CSV/PDF" },
-  { icon: <BarChart3 size={22} color="#fff" />, grad: "linear-gradient(135deg, #8b5cf6, #6d28d9)", bg: "#fff", border: "var(--border)", title: "Team Analytics", titleColor: "var(--text-primary)", sub: "Full performance data", nav: "team-analytics" as DealerSection },
+  { icon: <Download size={22} color="#fff" />, grad: "linear-gradient(135deg, #3b82f6, #1d4ed8)", bg: "var(--bg-card)", border: "var(--border)", title: "Export Report", titleColor: "var(--text-primary)", sub: "Download CSV/PDF" },
+  { icon: <BarChart3 size={22} color="#fff" />, grad: "linear-gradient(135deg, #8b5cf6, #6d28d9)", bg: "var(--bg-card)", border: "var(--border)", title: "Team Analytics", titleColor: "var(--text-primary)", sub: "Full performance data", nav: "team-analytics" as DealerSection },
 ];
 
 /* ── Activity timeline rows ── */

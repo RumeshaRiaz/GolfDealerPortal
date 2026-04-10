@@ -212,33 +212,50 @@ export default function FaultsSection() {
             </div>
             {/* Type Filter */}
             <div style={{ display: "flex", gap: 6, paddingLeft: 16, borderLeft: "1px solid var(--border)" }}>
-              {TYPE_FILTERS.map(tf => (
-                <button
-                  key={tf.key}
-                  onClick={() => setTypeFilter(tf.key)}
-                  style={tf.key === "all" ? {
-                    background: typeFilter === "all" ? "#0f172a" : "transparent",
-                    color: typeFilter === "all" ? "#fff" : "var(--text-muted)",
-                    border: "none", padding: "6px 12px", borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: "pointer",
-                  } : tf.key === "fleet" ? {
-                    background: typeFilter === "fleet" ? "linear-gradient(135deg, #dbeafe, #bfdbfe)" : "transparent",
-                    color: typeFilter === "fleet" ? "#1e40af" : "var(--text-muted)",
-                    border: typeFilter === "fleet" ? "1px solid #93c5fd" : "1px solid transparent",
-                    padding: "6px 12px", borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: "pointer",
-                    display: "flex", alignItems: "center", gap: 4,
-                  } : {
-                    background: typeFilter === "customer" ? "linear-gradient(135deg, #dcfce7, #bbf7d0)" : "transparent",
-                    color: typeFilter === "customer" ? "#166534" : "var(--text-muted)",
-                    border: typeFilter === "customer" ? "1px solid #86efac" : "1px solid transparent",
-                    padding: "6px 12px", borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: "pointer",
-                    display: "flex", alignItems: "center", gap: 4,
-                  }}
-                >
-                  {tf.icon === "fleet" && <Building2 size={12} />}
-                  {tf.icon === "customer" && <User size={12} />}
-                  {tf.label}
-                </button>
-              ))}
+              {/* All Types */}
+              <button
+                onClick={() => setTypeFilter("all")}
+                style={{
+                  background: typeFilter === "all" ? "#0f172a" : "var(--bg-elevated)",
+                  color: typeFilter === "all" ? "#fff" : "#64748b",
+                  border: typeFilter === "all" ? "none" : "1px solid var(--border)",
+                  padding: "6px 12px", borderRadius: 6,
+                  fontSize: 12, fontWeight: 500,
+                  cursor: "pointer", fontFamily: "var(--font-main)",
+                }}
+              >
+                All Types
+              </button>
+              {/* Fleet */}
+              <button
+                onClick={() => setTypeFilter("fleet")}
+                style={{
+                  background: typeFilter === "fleet" ? "#1e40af" : "linear-gradient(135deg, #dbeafe, #bfdbfe)",
+                  color: typeFilter === "fleet" ? "#fff" : "#1e40af",
+                  border: typeFilter === "fleet" ? "none" : "1px solid #93c5fd",
+                  padding: "6px 12px", borderRadius: 6,
+                  fontSize: 12, fontWeight: 500,
+                  cursor: "pointer", fontFamily: "var(--font-main)",
+                  display: "flex", alignItems: "center", gap: 4,
+                }}
+              >
+                <Building2 size={12} /> Fleet (2)
+              </button>
+              {/* Customer */}
+              <button
+                onClick={() => setTypeFilter("customer")}
+                style={{
+                  background: typeFilter === "customer" ? "#166534" : "linear-gradient(135deg, #dcfce7, #bbf7d0)",
+                  color: typeFilter === "customer" ? "#fff" : "#166534",
+                  border: typeFilter === "customer" ? "none" : "1px solid #86efac",
+                  padding: "6px 12px", borderRadius: 6,
+                  fontSize: 12, fontWeight: 500,
+                  cursor: "pointer", fontFamily: "var(--font-main)",
+                  display: "flex", alignItems: "center", gap: 4,
+                }}
+              >
+                <User size={12} /> Customer (3)
+              </button>
             </div>
           </div>
         </div>
@@ -266,7 +283,7 @@ export default function FaultsSection() {
                     padding: "4px 10px", borderRadius: 20, fontSize: 11, fontWeight: 600, whiteSpace: "nowrap",
                     display: "inline-flex", alignItems: "center", gap: 4,
                   }}>
-                    {f.type === "fleet" ? <Building2 size={12} /> : <User size={12} />}
+                    {f.type === "fleet" ? <Building2 size={12} style={{ display: "inline", verticalAlign: -2 }} /> : <User size={12} style={{ display: "inline", verticalAlign: -2 }} />}
                     {f.typeLabel}
                   </span>
                 </td>

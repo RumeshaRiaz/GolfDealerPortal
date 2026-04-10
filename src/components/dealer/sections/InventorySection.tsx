@@ -4,6 +4,7 @@ import {
   Package, Truck, DollarSign, TrendingUp, Plus, Download,
   Link, Eye, Check, Lightbulb, MessageSquare
 } from "lucide-react";
+import PlaceOrderModal from "../PlaceOrderModal";
 
 const INV_TABS = [
   { key: "all", label: "All" },
@@ -69,14 +70,16 @@ const ORDERS: OrderRow[] = [
   { orderId: "#ORD-2024-128", date: "Nov 25, 2024", quantity: "20 units", total: "$1,400", status: "delivered", statusLabel: "Delivered", statusIcon: <Check size={14} /> },
 ];
 
-export default function InventorySection() {
+export default function InventorySection({ onFeatureRequest }: { onFeatureRequest?: () => void }) {
   const [invTab, setInvTab] = useState("all");
+  const [showOrderModal, setShowOrderModal] = useState(false);
 
   const filteredInv = invTab === "all"
     ? INVENTORY
     : INVENTORY.filter(r => r.status === invTab);
 
   return (
+    <>
     <div>
       {/* ── Page Header ── */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 28 }}>
@@ -84,7 +87,7 @@ export default function InventorySection() {
           <h1 style={{ fontSize: 28, fontWeight: 800, letterSpacing: -0.5, marginBottom: 6, color: "var(--text-primary)" }}>Inventory &amp; Orders</h1>
           <p style={{ fontSize: 14, color: "var(--text-muted)" }}>Manage tracker devices and place orders</p>
         </div>
-        <button className="btn btn-primary" style={{ display: "flex", alignItems: "center", gap: 6 }} onClick={() => alert("Opening order form...")}>
+        <button className="btn btn-primary" style={{ display: "flex", alignItems: "center", gap: 6 }} onClick={() => setShowOrderModal(true)}>
           <Plus size={15} /> Place New Order
         </button>
       </div>
@@ -321,11 +324,14 @@ export default function InventorySection() {
           <Lightbulb size={48} style={{ color: "var(--accent)" }} />
           <h3>Have a feature idea?</h3>
           <p>Help us build the tools you need. Your feedback shapes our roadmap.</p>
-          <button className="btn btn-primary" onClick={() => alert("Opening feature request form...")} style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <button className="btn btn-primary" onClick={onFeatureRequest} style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <MessageSquare size={14} /> Submit Feature Request
           </button>
         </div>
       </div>
     </div>
+
+    {showOrderModal && <PlaceOrderModal onClose={() => setShowOrderModal(false)} />}
+    </>
   );
 }

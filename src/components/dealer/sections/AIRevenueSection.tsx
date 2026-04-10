@@ -1,10 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import {
   DollarSign, Bell, Target, Clock, Settings, Plus,
   Gauge, Battery, CircleDot, AlertTriangle, Snowflake,
   Sparkles, FileText, Upload, Send, Check, Calendar, Zap
 } from "lucide-react";
+import AddScheduleModal from "../AddScheduleModal";
 
 interface ScheduleItem {
   title: string;
@@ -117,12 +118,26 @@ const SPECS = ["Club Car", "E-Z-GO", "Yamaha", "Star EV"];
 
 export default function AIRevenueSection() {
   const [toggles, setToggles] = useState<boolean[]>(SCHEDULES.map(s => s.enabled));
+  const [showAddSchedule, setShowAddSchedule] = useState(false);
+  const [dismissedAlerts, setDismissedAlerts] = useState<number[]>([]);
+  const [toast, setToast] = useState<{ msg: string; visible: boolean }>({ msg: "", visible: false });
 
   const handleToggle = (idx: number) => {
     setToggles(prev => prev.map((v, i) => i === idx ? !v : v));
   };
 
+  const showToast = useCallback((msg: string) => {
+    setToast({ msg, visible: true });
+    setTimeout(() => setToast({ msg: "", visible: false }), 3000);
+  }, []);
+
+  const sendAlert = (idx: number, name: string) => {
+    setDismissedAlerts(prev => [...prev, idx]);
+    showToast(`Alert sent to ${name}`);
+  };
+
   return (
+    <>
     <div>
       {/* ── Page Header ── */}
       <div className="page-header">
@@ -134,10 +149,10 @@ export default function AIRevenueSection() {
           <p style={{ fontSize: 14, color: "var(--text-muted)" }}>AI-powered + manual service schedules to drive revenue</p>
         </div>
         <div className="header-actions">
-          <button className="btn btn-secondary" style={{ display: "flex", alignItems: "center", gap: 6 }} onClick={() => alert("Opening AI settings...")}>
+          <button className="btn btn-secondary" style={{ display: "flex", alignItems: "center", gap: 6 }} onClick={() => alert("Settings panel coming soon")}>
             <Settings size={15} /> Settings
           </button>
-          <button className="btn btn-primary" style={{ background: "linear-gradient(135deg, #8b5cf6, #6366f1)", display: "flex", alignItems: "center", gap: 6 }} onClick={() => alert("Opening add schedule modal...")}>
+          <button className="btn btn-primary" style={{ background: "linear-gradient(135deg, #8b5cf6, #6366f1)", display: "flex", alignItems: "center", gap: 6 }} onClick={() => setShowAddSchedule(true)}>
             <Plus size={15} /> New Schedule
           </button>
         </div>
@@ -218,7 +233,7 @@ export default function AIRevenueSection() {
           <div className="section" style={{ marginBottom: 24 }}>
             <div className="section-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h2 className="section-title">My Service Schedules</h2>
-              <button onClick={() => alert("Opening add schedule modal...")} style={{ background: "linear-gradient(135deg, #8b5cf6, #6366f1)", border: "none", color: "#fff", padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}>
+              <button onClick={() => setShowAddSchedule(true)} style={{ background: "linear-gradient(135deg, #8b5cf6, #6366f1)", border: "none", color: "#fff", padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}>
                 <Plus size={14} /> Add Schedule
               </button>
             </div>
@@ -298,12 +313,12 @@ export default function AIRevenueSection() {
                 <Send size={18} color="#10b981" />
                 Ready to Send
               </h2>
-              <button onClick={() => alert("Sending all 28 alerts...")} style={{ background: "linear-gradient(135deg, #10b981, #059669)", border: "none", color: "#fff", padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
+              <button onClick={() => { if (confirm("Send all 28 pending service alerts to customers?")) alert("Sending 28 alerts...\n\nAll alerts sent successfully!"); }} style={{ background: "linear-gradient(135deg, #10b981, #059669)", border: "none", color: "#fff", padding: "8px 16px", borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
                 Send All (28)
               </button>
             </div>
             <div style={{ padding: 0, maxHeight: 400, overflowY: "auto" }}>
-              {ALERTS.map((a, i) => (
+              {ALERTS.map((a, i) => dismissedAlerts.includes(i) ? null : (
                 <div key={i} style={{ padding: "16px 20px", borderBottom: "1px solid var(--border)" }}>
                   <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
                     <div style={{ width: 44, height: 44, background: a.iconBg, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
@@ -322,13 +337,13 @@ export default function AIRevenueSection() {
                         {a.message}
                       </div>
                       <div style={{ display: "flex", gap: 8 }}>
-                        <button onClick={() => alert(`Sending alert to ${a.name}...`)} style={{ flex: 1, background: "linear-gradient(135deg, #10b981, #059669)", border: "none", color: "#fff", padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
+                        <button onClick={() => sendAlert(i, a.name)} style={{ flex: 1, background: "linear-gradient(135deg, #10b981, #059669)", border: "none", color: "#fff", padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
                           <Send size={12} /> Send
                         </button>
                         <button onClick={() => alert(`Editing message for ${a.name}...`)} style={{ background: "var(--bg-secondary)", border: "1px solid var(--border)", color: "var(--text-muted)", padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 500, cursor: "pointer" }}>
                           Edit
                         </button>
-                        <button onClick={() => alert(`Skipping ${a.name}...`)} style={{ background: "var(--bg-secondary)", border: "1px solid var(--border)", color: "var(--text-muted)", padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 500, cursor: "pointer" }}>
+                        <button onClick={() => { setDismissedAlerts(prev => [...prev, i]); showToast(`Skipped ${a.name}`); }} style={{ background: "var(--bg-secondary)", border: "1px solid var(--border)", color: "var(--text-muted)", padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 500, cursor: "pointer" }}>
                           Skip
                         </button>
                       </div>
@@ -371,5 +386,23 @@ export default function AIRevenueSection() {
         </div>
       </div>
     </div>
+
+    {showAddSchedule && <AddScheduleModal onClose={() => setShowAddSchedule(false)} />}
+
+    {/* Toast */}
+    {toast.visible && (
+      <div style={{
+        position: "fixed", top: 20, right: 20, zIndex: 9999,
+        background: "#10b981", color: "#fff",
+        padding: "12px 18px", borderRadius: 10,
+        fontSize: 13, fontWeight: 600,
+        boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
+        display: "flex", alignItems: "center", gap: 8,
+        animation: "fadeInRight 0.25s ease",
+      }}>
+        <Check size={16} /> {toast.msg}
+      </div>
+    )}
+    </>
   );
 }

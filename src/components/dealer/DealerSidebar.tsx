@@ -17,7 +17,6 @@ const NAV_ITEMS: { key: DealerSection; label: string; icon: React.ReactNode; bad
   { key: "inventory",      label: "Inventory & Orders",icon: <Package size={16} /> },
   { key: "promotions",     label: "Promotions",        icon: <Megaphone size={16} /> },
   { key: "ai-revenue",     label: "AI Revenue Pilot",  icon: <Sparkles size={16} />,        badge: "NEW" },
-  { key: "settings",       label: "Settings",          icon: <Settings size={16} /> },
 ];
 
 interface Props { onFeatureRequest: () => void; }
@@ -63,6 +62,15 @@ export default function DealerSidebar({ onFeatureRequest }: Props) {
           <a onClick={onFeatureRequest}>
             <Lightbulb size={16} />
             Feature Request
+          </a>
+        </li>
+        <li>
+          <a
+            className={activeSection === "settings" ? "active" : ""}
+            onClick={() => setSection("settings")}
+          >
+            <Settings size={16} />
+            Settings
           </a>
         </li>
       </ul>

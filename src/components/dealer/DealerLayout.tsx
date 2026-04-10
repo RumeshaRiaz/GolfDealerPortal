@@ -46,7 +46,7 @@ export default function DealerLayout() {
       case "earnings":       return <EarningsSection />;
       case "service":        return <ServiceSection openModal={openModal} />;
       case "faults":         return <FaultsSection />;
-      case "inventory":      return <InventorySection />;
+      case "inventory":      return <InventorySection onFeatureRequest={() => setShowFeatureRequest(true)} />;
       case "promotions":     return <PromotionsSection />;
       case "ai-revenue":     return <AIRevenueSection />;
       case "settings":       return <SettingsSection />;
