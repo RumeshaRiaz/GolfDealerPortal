@@ -369,11 +369,10 @@ export default function SettingsSection() {
             <div>
 
               {/* ── SAFE ZONES ── */}
-              <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 16, marginBottom: 20, overflow: "hidden" }}>
-                {/* Green gradient section-head */}
-                <div style={{ padding: "14px 20px", background: "linear-gradient(135deg, #dcfce7, #bbf7d0)", borderBottom: "1px solid #bbf7d0", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <h2 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: "#166534", display: "flex", alignItems: "center", gap: 8 }}><MapPin size={16} /> Safe Zones</h2>
-                  <span style={{ fontSize: 12, color: "#15803d" }}>Universal geofence boundaries</span>
+              <div className="section theme-green">
+                <div className="section-head">
+                  <h2 className="section-title"><MapPin size={16} style={{ marginRight: 8 }} /> Safe Zones</h2>
+                  <span style={{ fontSize: 12, color: "var(--text-muted)" }}>Universal geofence boundaries</span>
                 </div>
 
                 <div style={{ padding: 16 }}>
@@ -460,10 +459,10 @@ export default function SettingsSection() {
               </div>
 
               {/* ── LONG TERM STORAGE ── */}
-              <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 16, marginBottom: 20, overflow: "hidden" }}>
-                <div style={{ padding: "14px 20px", background: "linear-gradient(135deg, #f3e8ff, #ede9fe)", borderBottom: "1px solid #e9d5ff", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <h2 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: "#5b21b6", display: "flex", alignItems: "center", gap: 8 }}><BatteryCharging size={16} /> Long Term Storage</h2>
-                  <span style={{ fontSize: 12, color: "#6d28d9" }}>Default storage mode settings</span>
+              <div className="section theme-purple">
+                <div className="section-head">
+                  <h2 className="section-title"><BatteryCharging size={16} style={{ marginRight: 8 }} /> Long Term Storage</h2>
+                  <span style={{ fontSize: 12, color: "var(--text-muted)" }}>Default storage mode settings</span>
                 </div>
                 <div style={{ padding: 16 }}>
                   <div style={{ fontSize: 13, color: "var(--text-muted)", marginBottom: 16 }}>Configure default settings applied when storage mode is enabled on any fleet cart.</div>
@@ -515,141 +514,130 @@ export default function SettingsSection() {
               </div>
 
               {/* ── AFTER HOURS BEHAVIOR ── */}
-              <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 16, marginBottom: 16, overflow: "hidden" }}>
-                {/* Amber gradient header */}
-                <div style={{ padding: "14px 16px", background: "linear-gradient(135deg, #fef3c7, #fde68a)", borderBottom: "1px solid #fde68a", display: "flex", alignItems: "center", gap: 10 }}>
-                  <div style={{ width: 36, height: 36, background: "var(--bg-card)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <Moon size={18} color="#d97706" />
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 15, fontWeight: 600, color: "#92400e" }}>After Hours Behavior</div>
-                    <div style={{ fontSize: 11, color: "#b45309" }}>What happens outside business hours</div>
-                  </div>
+              <div className="section theme-orange">
+                <div className="section-head">
+                  <h2 className="section-title"><Moon size={16} style={{ marginRight: 8 }} /> After Hours Behavior</h2>
+                  <span style={{ fontSize: 12, color: "var(--text-muted)" }}>Outside business hours rules</span>
                 </div>
-
-                {/* Hours display */}
-                <div style={{ padding: "12px 16px", borderBottom: "1px solid var(--border)", background: "var(--bg-elevated)" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <Clock size={14} color="#d97706" />
-                    <span style={{ fontSize: 13, color: "#92400e" }}>After hours: <strong>6:00 PM – 8:00 AM</strong></span>
-                    <button style={{ marginLeft: "auto", background: "none", border: "none", color: "#d97706", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>Edit Hours</button>
-                  </div>
-                </div>
-
-                {/* Action toggles */}
-                <div style={{ padding: "14px 16px", borderBottom: "1px solid var(--border)" }}>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)", marginBottom: 12 }}>WHEN CART MOVES AFTER HOURS</div>
-                  {[
-                    { key: "autoImmobilize" as const, icon: <Lock size={14} color="#dc2626" />, iconBg: "#fee2e2", label: "Auto-immobilize cart", on: false },
-                    { key: "siren" as const, icon: <BellRing size={14} color="#d97706" />, iconBg: "#fef3c7", label: "Trigger siren alarm", on: false },
-                    { key: "push" as const, icon: <Smartphone size={14} color="#2563eb" />, iconBg: "#dbeafe", label: "Send push notification", on: true },
-                    { key: "email" as const, icon: <Mail size={14} color="#16a34a" />, iconBg: "#dcfce7", label: "Send email alert", on: true },
-                  ].map((item, i) => (
-                    <div key={item.key} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: i < 3 ? 12 : 0 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <div style={{ width: 32, height: 32, background: item.iconBg, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>{item.icon}</div>
-                        <span style={{ fontSize: 14, color: "var(--text-primary)" }}>{item.label}</span>
-                      </div>
-                      <div onClick={() => setAfterHours(p => ({ ...p, [item.key]: !p[item.key] }))} style={{ width: 44, height: 24, background: afterHours[item.key] ? "#22c55e" : "#cbd5e1", borderRadius: 12, position: "relative", cursor: "pointer", transition: "background 0.2s" }}>
-                        <div style={{ position: "absolute", top: 2, right: afterHours[item.key] ? 2 : "auto", left: afterHours[item.key] ? "auto" : 2, width: 20, height: 20, background: "var(--bg-card)", borderRadius: "50%", boxShadow: "0 1px 3px rgba(0,0,0,0.2)", transition: "all 0.2s" }} />
-                      </div>
+                <div style={{ padding: 16 }}>
+                  {/* Hours display */}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 14px", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)", borderRadius: 10, marginBottom: 16 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <Clock size={16} color="#d97706" />
+                      <span style={{ fontSize: 13, color: "var(--text-primary)" }}>After hours defined as: <strong>6:00 PM - 8:00 AM</strong></span>
                     </div>
-                  ))}
-                </div>
-
-                {/* Exempt carts */}
-                <div style={{ padding: "14px 16px" }}>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)", marginBottom: 4 }}>EXEMPT FROM AFTER HOURS RULES</div>
-                  <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 10 }}>These carts won&apos;t trigger after-hours alerts</div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    <button onClick={() => alert("Navigate to Business Hours in Profile tab")} style={{ background: "none", border: "none", color: "#d97706", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "var(--font-main)" }}>Edit Hours</button>
+                  </div>
+                  <div style={{ fontSize: 12, color: "var(--text-muted)", textTransform: "uppercase", marginBottom: 12, fontWeight: 600 }}>When Cart Moves After Hours:</div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 16 }}>
+                    {[
+                      { key: "autoImmobilize" as const, iconEl: <Lock size={16} color="#dc2626" />, iconBg: "rgba(239,68,68,0.1)", label: "Auto-immobilize cart" },
+                      { key: "siren" as const, iconEl: <BellRing size={16} color="#d97706" />, iconBg: "rgba(245,158,11,0.1)", label: "Trigger siren alarm" },
+                      { key: "push" as const, iconEl: <Smartphone size={16} color="#2563eb" />, iconBg: "rgba(59,130,246,0.1)", label: "Send push notification" },
+                      { key: "email" as const, iconEl: <Mail size={16} color="#16a34a" />, iconBg: "rgba(34,197,94,0.1)", label: "Send email alert" },
+                    ].map(item => (
+                      <div key={item.key} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 14px", background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 10 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                          <div style={{ width: 32, height: 32, background: item.iconBg, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>{item.iconEl}</div>
+                          <span style={{ fontSize: 14, color: "var(--text-primary)" }}>{item.label}</span>
+                        </div>
+                        <div onClick={() => setAfterHours(p => ({ ...p, [item.key]: !p[item.key] }))} style={{ width: 44, height: 24, background: afterHours[item.key] ? "#22c55e" : "#cbd5e1", borderRadius: 12, position: "relative", cursor: "pointer", transition: "background 0.2s" }}>
+                          <div style={{ position: "absolute", top: 2, right: afterHours[item.key] ? 2 : "auto", left: afterHours[item.key] ? "auto" : 2, width: 20, height: 20, background: "var(--bg-card)", borderRadius: "50%", boxShadow: "0 1px 3px rgba(0,0,0,0.2)", transition: "all 0.2s" }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {/* Exempt carts */}
+                  <div style={{ fontSize: 12, color: "var(--text-muted)", textTransform: "uppercase", marginBottom: 10, fontWeight: 600 }}>Exempt From After Hours Rules:</div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {exemptSelected.map(cart => (
-                      <span key={cart} style={{ background: "var(--bg-elevated)", color: "var(--text-secondary)", padding: "6px 10px", borderRadius: 8, fontSize: 11, fontWeight: 500, display: "flex", alignItems: "center", gap: 4, fontFamily: "monospace" }}>
-                        {cart}
-                        <X size={12} style={{ cursor: "pointer" }} onClick={() => setExemptSelected(p => p.filter(c => c !== cart))} />
+                      <span key={cart} style={{ background: "var(--bg-elevated)", color: "var(--text-secondary)", padding: "8px 12px", borderRadius: 8, fontSize: 12, fontWeight: 500, display: "flex", alignItems: "center", gap: 6, fontFamily: "monospace", border: "1px solid var(--border)" }}>
+                        {cart} <X size={14} style={{ cursor: "pointer", opacity: 0.6 }} onClick={() => setExemptSelected(p => p.filter(c => c !== cart))} />
                       </span>
                     ))}
-                    <button onClick={() => setShowExemptModal(true)} style={{ background: "none", border: "2px dashed #cbd5e1", color: "var(--text-muted)", padding: "6px 10px", borderRadius: 8, fontSize: 12, fontWeight: 500, cursor: "pointer", display: "flex", alignItems: "center", gap: 4 }}>
-                      <Plus size={12} /> Add Cart
+                    <button onClick={() => setShowExemptModal(true)} style={{ background: "transparent", border: "2px dashed var(--border)", color: "var(--text-muted)", padding: "8px 12px", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, fontFamily: "var(--font-main)" }}>
+                      <Plus size={14} /> Add Cart
                     </button>
                   </div>
                 </div>
               </div>
 
               {/* ── WIFI CONFIGURATION ── */}
-              <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 16, marginBottom: 16, overflow: "hidden" }}>
-                {/* Purple gradient header */}
-                <div style={{ padding: "14px 16px", background: "linear-gradient(135deg, #f3e8ff, #e9d5ff)", borderBottom: "1px solid #e9d5ff", display: "flex", alignItems: "center", gap: 10 }}>
-                  <div style={{ width: 36, height: 36, background: "var(--bg-card)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <Wifi size={18} color="#7c3aed" />
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 15, fontWeight: 600, color: "#5b21b6" }}>WiFi Configuration</div>
-                    <div style={{ fontSize: 11, color: "#6d28d9" }}>Default network settings for fleet trackers</div>
-                  </div>
+              <div className="section theme-purple">
+                <div className="section-head">
+                  <h2 className="section-title"><Wifi size={16} style={{ marginRight: 8 }} /> WiFi Configuration</h2>
+                  <span style={{ fontSize: 12, color: "var(--text-muted)" }}>Fleet network settings</span>
                 </div>
-
-                {/* Enable toggle */}
-                <div style={{ padding: "14px 16px", borderBottom: "1px solid var(--border)" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <div style={{ padding: 16 }}>
+                  <div style={{ fontSize: 13, color: "var(--text-muted)", marginBottom: 16 }}>Configure WiFi networks that will be pushed to all fleet trackers for faster data sync and OTA updates.</div>
+                  {/* Enable toggle */}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: 14, background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 12, marginBottom: 16 }}>
                     <div>
-                      <div style={{ fontSize: 14, fontWeight: 500, color: "var(--text-primary)" }}>Enable WiFi Connectivity</div>
-                      <div style={{ fontSize: 11, color: "var(--text-muted)" }}>Allow trackers to connect via WiFi when available</div>
+                      <div style={{ fontWeight: 600, fontSize: 14, color: "var(--text-primary)" }}>Enable WiFi Connectivity</div>
+                      <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Allow trackers to connect via WiFi when available</div>
                     </div>
                     <div onClick={() => setWifiEnabled(!wifiEnabled)} style={{ width: 44, height: 24, background: wifiEnabled ? "#22c55e" : "#cbd5e1", borderRadius: 12, position: "relative", cursor: "pointer", transition: "background 0.2s" }}>
                       <div style={{ position: "absolute", top: 2, right: wifiEnabled ? 2 : "auto", left: wifiEnabled ? "auto" : 2, width: 20, height: 20, background: "var(--bg-card)", borderRadius: "50%", boxShadow: "0 1px 3px rgba(0,0,0,0.2)", transition: "all 0.2s" }} />
                     </div>
                   </div>
-                </div>
-
-                {/* Info banner */}
-                <div style={{ padding: "12px 16px", background: "var(--bg-elevated)", borderBottom: "1px solid var(--border)" }}>
-                  <div style={{ display: "flex", gap: 10 }}>
-                    <Info size={16} color="#7c3aed" style={{ flexShrink: 0, marginTop: 1 }} />
-                    <div style={{ fontSize: 12, color: "#5b21b6", lineHeight: 1.4 }}>
-                      WiFi connectivity allows faster data sync and OTA updates when trackers are in range. <strong>Cellular remains primary</strong> for location tracking.
+                  {/* Info banner */}
+                  <div style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: 14, background: "rgba(139,92,246,0.08)", border: "1px solid rgba(139,92,246,0.2)", borderRadius: 10, marginBottom: 16 }}>
+                    <Info size={16} color="#7c3aed" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <div style={{ fontSize: 13, color: "#5b21b6", lineHeight: 1.5 }}>
+                      WiFi connectivity enables faster data sync and firmware updates when trackers are in range. <strong>Cellular remains primary</strong> for real-time location tracking.
                     </div>
                   </div>
-                </div>
-
-                {/* Saved Networks */}
-                <div style={{ padding: "14px 16px" }}>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)", marginBottom: 10 }}>SAVED NETWORKS</div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 12 }}>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: 12, background: "var(--bg-elevated)", borderRadius: 10, border: "1px solid var(--border)" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <div style={{ width: 32, height: 32, background: "#f3e8ff", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}><Wifi size={14} color="#7c3aed" /></div>
-                        <div>
-                          <div style={{ fontSize: 13, fontWeight: 500, color: "var(--text-primary)" }}>Dealership-Main</div>
-                          <div style={{ fontSize: 11, color: "#22c55e" }}>Default Network</div>
+                  {/* Saved Networks header */}
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)", textTransform: "uppercase" }}>Saved Networks</span>
+                    <button onClick={() => alert("Add WiFi Network\n\nEnter network name and password for your fleet trackers.")} style={{ background: "linear-gradient(135deg, #8b5cf6, #7c3aed)", color: "#fff", border: "none", padding: "8px 14px", borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: "pointer", boxShadow: "0 2px 8px rgba(139,92,246,0.3)", display: "flex", alignItems: "center", gap: 5, fontFamily: "var(--font-main)" }}>
+                      <Plus size={14} /> Add Network
+                    </button>
+                  </div>
+                  {/* Network list */}
+                  <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 16 }}>
+                    <div style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 14, padding: 16 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                          <div style={{ width: 44, height: 44, background: "linear-gradient(135deg, #f3e8ff, #ede9fe)", border: "2px solid #8b5cf6", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center" }}><Wifi size={18} color="#7c3aed" /></div>
+                          <div>
+                            <div style={{ fontWeight: 600, color: "var(--text-primary)", fontSize: 15 }}>Dealership-Main</div>
+                            <div style={{ fontSize: 12, color: "#22c55e", display: "flex", alignItems: "center", gap: 4 }}><Check size={12} /> Primary Network</div>
+                          </div>
                         </div>
-                      </div>
-                      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                        <span style={{ fontSize: 10, background: "#dcfce7", color: "#166534", padding: "3px 8px", borderRadius: 6, fontWeight: 500 }}>Primary</span>
-                        <MoreVertical size={16} color="#94a3b8" style={{ cursor: "pointer" }} />
+                        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                          <span style={{ fontSize: 10, background: "#dcfce7", color: "#166534", padding: "4px 8px", borderRadius: 6, fontWeight: 600 }}>47 connected</span>
+                          <button onClick={() => alert("Edit Dealership-Main network...")} style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer", padding: 6 }}><Edit2 size={14} /></button>
+                          <div onClick={() => {}} style={{ width: 44, height: 24, background: "#22c55e", borderRadius: 12, position: "relative", cursor: "pointer" }}>
+                            <div style={{ position: "absolute", top: 2, right: 2, width: 20, height: 20, background: "var(--bg-card)", borderRadius: "50%", boxShadow: "0 1px 3px rgba(0,0,0,0.2)" }} />
+                          </div>
+                        </div>
                       </div>
                     </div>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: 12, background: "var(--bg-elevated)", borderRadius: 10, border: "1px solid var(--border)" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <div style={{ width: 32, height: 32, background: "var(--bg-elevated)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}><Wifi size={14} color="#64748b" /></div>
-                        <div>
-                          <div style={{ fontSize: 13, fontWeight: 500, color: "var(--text-primary)" }}>ServiceBay-WiFi</div>
-                          <div style={{ fontSize: 11, color: "var(--text-muted)" }}>Backup Network</div>
+                    <div style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 14, padding: 16 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                          <div style={{ width: 44, height: 44, background: "var(--bg-card)", border: "2px solid var(--border)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center" }}><Wifi size={18} color="#64748b" /></div>
+                          <div>
+                            <div style={{ fontWeight: 600, color: "var(--text-primary)", fontSize: 15 }}>ServiceBay-WiFi</div>
+                            <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Backup Network</div>
+                          </div>
+                        </div>
+                        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                          <span style={{ fontSize: 10, background: "var(--bg-card)", color: "var(--text-secondary)", padding: "4px 8px", borderRadius: 6, fontWeight: 600, border: "1px solid var(--border)" }}>12 connected</span>
+                          <button onClick={() => alert("Edit ServiceBay-WiFi network...")} style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer", padding: 6 }}><Edit2 size={14} /></button>
+                          <div onClick={() => {}} style={{ width: 44, height: 24, background: "#22c55e", borderRadius: 12, position: "relative", cursor: "pointer" }}>
+                            <div style={{ position: "absolute", top: 2, right: 2, width: 20, height: 20, background: "var(--bg-card)", borderRadius: "50%", boxShadow: "0 1px 3px rgba(0,0,0,0.2)" }} />
+                          </div>
                         </div>
                       </div>
-                      <MoreVertical size={16} color="#94a3b8" style={{ cursor: "pointer" }} />
                     </div>
                   </div>
-                  <button style={{ width: "100%", padding: 12, background: "var(--bg-elevated)", border: "2px dashed #cbd5e1", borderRadius: 10, color: "var(--text-muted)", fontSize: 13, fontWeight: 500, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
-                    <Plus size={14} /> Add Fleet WiFi Network
-                  </button>
-                </div>
-
-                {/* Auto-push section */}
-                <div style={{ padding: "14px 16px", borderTop: "1px solid var(--border)", background: "var(--bg-elevated)" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  {/* Auto-push */}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: 14, background: "rgba(139,92,246,0.05)", border: "1px solid rgba(139,92,246,0.15)", borderRadius: 12 }}>
                     <div>
-                      <div style={{ fontSize: 13, fontWeight: 500, color: "var(--text-primary)" }}>Auto-Push to New Carts</div>
-                      <div style={{ fontSize: 11, color: "var(--text-muted)" }}>Apply WiFi settings to newly added fleet carts</div>
+                      <div style={{ fontWeight: 600, fontSize: 14, color: "var(--text-primary)" }}>Auto-Push to New Carts</div>
+                      <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Automatically apply WiFi settings to newly added fleet carts</div>
                     </div>
                     <div onClick={() => setAutoPushWifi(!autoPushWifi)} style={{ width: 44, height: 24, background: autoPushWifi ? "#22c55e" : "#cbd5e1", borderRadius: 12, position: "relative", cursor: "pointer", transition: "background 0.2s" }}>
                       <div style={{ position: "absolute", top: 2, right: autoPushWifi ? 2 : "auto", left: autoPushWifi ? "auto" : 2, width: 20, height: 20, background: "var(--bg-card)", borderRadius: "50%", boxShadow: "0 1px 3px rgba(0,0,0,0.2)", transition: "all 0.2s" }} />
@@ -659,154 +647,171 @@ export default function SettingsSection() {
               </div>
 
               {/* ── GEOFENCE BREACH ACTIONS ── */}
-              <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 16, marginBottom: 16, overflow: "hidden" }}>
-                {/* Red gradient header */}
-                <div style={{ padding: "14px 16px", background: "linear-gradient(135deg, #fee2e2, #fecaca)", borderBottom: "1px solid #fecaca", display: "flex", alignItems: "center", gap: 10 }}>
-                  <div style={{ width: 36, height: 36, background: "var(--bg-card)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <AlertTriangle size={18} color="#dc2626" />
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 15, fontWeight: 600, color: "#991b1b" }}>Geofence Breach Actions</div>
-                    <div style={{ fontSize: 11, color: "#b91c1c" }}>When any cart leaves safe zone</div>
-                  </div>
+              <div className="section">
+                <div className="section-head">
+                  <h2 className="section-title"><AlertTriangle size={16} style={{ marginRight: 8 }} /> Geofence Breach Actions</h2>
+                  <span style={{ fontSize: 12, color: "var(--text-muted)" }}>When cart leaves safe zone</span>
                 </div>
-
-                <div style={{ padding: "14px 16px" }}>
-                  {[
-                    { key: "immobilize" as const, icon: <Lock size={14} color="#dc2626" />, iconBg: "#fee2e2", label: "Auto-immobilize" },
-                    { key: "recovery" as const, icon: <Radar size={14} color="#7c3aed" />, iconBg: "#ede9fe", label: "Enable recovery mode" },
-                    { key: "pushEmail" as const, icon: <Smartphone size={14} color="#2563eb" />, iconBg: "#dbeafe", label: "Push + Email alert" },
-                  ].map((item, i) => (
-                    <div key={item.key} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: i < 2 ? 12 : 0 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <div style={{ width: 32, height: 32, background: item.iconBg, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>{item.icon}</div>
-                        <span style={{ fontSize: 14, color: "var(--text-primary)" }}>{item.label}</span>
+                <div style={{ padding: 16 }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                    {[
+                      { key: "immobilize" as const, iconEl: <Lock size={16} color="#dc2626" />, iconBg: "rgba(239,68,68,0.1)", label: "Auto-immobilize cart" },
+                      { key: "recovery" as const, iconEl: <Radar size={16} color="#7c3aed" />, iconBg: "rgba(139,92,246,0.1)", label: "Enable recovery mode (30s tracking)" },
+                      { key: "pushEmail" as const, iconEl: <Bell size={16} color="#2563eb" />, iconBg: "rgba(59,130,246,0.1)", label: "Push + Email alert" },
+                    ].map(item => (
+                      <div key={item.key} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 14px", background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 10 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                          <div style={{ width: 32, height: 32, background: item.iconBg, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>{item.iconEl}</div>
+                          <span style={{ fontSize: 14, color: "var(--text-primary)" }}>{item.label}</span>
+                        </div>
+                        <div onClick={() => setGeofenceBreach(p => ({ ...p, [item.key]: !p[item.key] }))} style={{ width: 44, height: 24, background: geofenceBreach[item.key] ? "#22c55e" : "#cbd5e1", borderRadius: 12, position: "relative", cursor: "pointer", transition: "background 0.2s" }}>
+                          <div style={{ position: "absolute", top: 2, right: geofenceBreach[item.key] ? 2 : "auto", left: geofenceBreach[item.key] ? "auto" : 2, width: 20, height: 20, background: "var(--bg-card)", borderRadius: "50%", boxShadow: "0 1px 3px rgba(0,0,0,0.2)", transition: "all 0.2s" }} />
+                        </div>
                       </div>
-                      <div onClick={() => setGeofenceBreach(p => ({ ...p, [item.key]: !p[item.key] }))} style={{ width: 44, height: 24, background: geofenceBreach[item.key] ? "#22c55e" : "#cbd5e1", borderRadius: 12, position: "relative", cursor: "pointer", transition: "background 0.2s" }}>
-                        <div style={{ position: "absolute", top: 2, right: geofenceBreach[item.key] ? 2 : "auto", left: geofenceBreach[item.key] ? "auto" : 2, width: 20, height: 20, background: "var(--bg-card)", borderRadius: "50%", boxShadow: "0 1px 3px rgba(0,0,0,0.2)", transition: "all 0.2s" }} />
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
 
               {/* Save Button */}
-              <button onClick={handleSave} style={{ width: "100%", padding: 16, background: "linear-gradient(135deg, #4f46e5, #4338ca)", border: "none", borderRadius: 14, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxShadow: "0 4px 16px rgba(79,70,229,0.3)" }}>
-                <Check size={18} /> {saved ? "✓ Saved!" : "Save Fleet Settings"}
-              </button>
+              <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                <button onClick={handleSave} style={{ padding: "14px 28px", background: "linear-gradient(135deg, #4f46e5, #4338ca)", border: "none", borderRadius: 12, color: "#fff", fontSize: 15, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 8, boxShadow: "0 4px 16px rgba(79,70,229,0.3)", fontFamily: "var(--font-main)" }}>
+                  <Save size={16} /> {saved ? "✓ Saved!" : "Save Fleet Defaults"}
+                </button>
+              </div>
 
               {/* ══ ADD ZONE MODAL ══ */}
               {showAddZone && (
-                <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }} onClick={e => { if (e.target === e.currentTarget) setShowAddZone(false); }}>
-                  <div style={{ background: "var(--bg-elevated)", borderRadius: 20, width: "100%", maxWidth: 480, maxHeight: "90vh", overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 25px 60px rgba(0,0,0,0.3)" }}>
-                    {/* Modal header */}
-                    <div style={{ padding: "16px 20px", display: "flex", alignItems: "center", gap: 12, background: "var(--bg-card)", borderBottom: "1px solid var(--border)" }}>
-                      <button onClick={() => setShowAddZone(false)} style={{ background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-primary)", width: 36, height: 36, borderRadius: 10, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        <ChevronRight size={18} style={{ transform: "rotate(180deg)" }} />
-                      </button>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: 18, fontWeight: 700, color: "var(--text-primary)" }}>Add Safe Zone</div>
-                        <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Create geofence boundary</div>
+                <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center" }} onClick={e => { if (e.target === e.currentTarget) setShowAddZone(false); }}>
+                  <div style={{ boxSizing: "border-box", background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "0px 25px 50px rgba(0,0,0,0.25)", borderRadius: 20, width: "calc(100vw - 920px)", minWidth: 760, maxWidth: 1000, height: "min(816px, calc(100vh - 40px))", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+
+                    {/* ── Header ── */}
+                    <div style={{ height: 77, borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", padding: "0 24px", justifyContent: "space-between", flexShrink: 0 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                        <MapPin size={20} color="#22c55e" />
+                        <span style={{ fontSize: 18, fontWeight: 600, color: "var(--text-primary)" }}>Add Safe Zone</span>
                       </div>
-                      <div style={{ width: 40, height: 40, background: "linear-gradient(135deg, #dcfce7, #bbf7d0)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        <MapPin size={18} color="#16a34a" />
+                      <button onClick={() => setShowAddZone(false)} style={{ width: 36, height: 36, background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", fontSize: 18, color: "var(--text-secondary)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "inherit" }}>&times;</button>
+                    </div>
+
+                    {/* ── Body: two columns ── */}
+                    <div style={{ flex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0, overflow: "hidden" }}>
+
+                      {/* ── LEFT: Map + Color + Icon ── */}
+                      <div style={{ padding: "14px 20px 14px 24px", borderRight: "1px solid var(--border)", overflowY: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
+
+                        {/* Map Preview */}
+                        <div style={{ background: "#1e293b", borderRadius: 12, height: 230, position: "relative", overflow: "hidden", flexShrink: 0 }}>
+                          {/* Checkerboard pattern */}
+                          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, #334155 25%, transparent 25%), linear-gradient(225deg, #334155 25%, transparent 25%), linear-gradient(45deg, #334155 25%, transparent 25%), linear-gradient(315deg, #334155 25%, transparent 25%)", backgroundSize: "20px 20px", backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0px", opacity: 0.2 }} />
+                          {/* Zone circle */}
+                          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 140, height: 140, background: "rgba(34,197,94,0.2)", border: "3px solid #22c55e", borderRadius: "50%" }} />
+                          {/* Center dot */}
+                          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 14, height: 14, background: "#22c55e", border: "3px solid #fff", borderRadius: "50%", boxShadow: "0 2px 8px rgba(0,0,0,0.3)" }} />
+                          {/* Drag label */}
+                          <div style={{ position: "absolute", top: 12, left: 12, background: "#fff", borderRadius: 8, padding: "4px 10px", boxShadow: "0 2px 8px rgba(0,0,0,0.2)", display: "flex", alignItems: "center", gap: 5 }}>
+                            <Locate size={12} color="#94a3b8" />
+                            <span style={{ fontSize: 11, color: "#94a3b8", fontFamily: "inherit" }}>Drag to position</span>
+                          </div>
+                          {/* Zoom buttons */}
+                          <div style={{ position: "absolute", bottom: 12, right: 12, display: "flex", flexDirection: "column", gap: 4 }}>
+                            <button style={{ width: 32, height: 32, background: "#fff", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 8, cursor: "pointer", fontSize: 18, color: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "inherit" }}>+</button>
+                            <button style={{ width: 32, height: 32, background: "#fff", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 8, cursor: "pointer", fontSize: 18, color: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "inherit" }}>−</button>
+                          </div>
+                        </div>
+
+                        {/* Zone Color */}
+                        <div style={{ border: "1px solid var(--border)", borderRadius: 12, padding: "10px 17px" }}>
+                          <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-muted)", letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: 10 }}>Zone Color</div>
+                          <div style={{ display: "flex", gap: 12 }}>
+                            {["#22c55e", "#3b82f6", "#8b5cf6", "#f59e0b", "#ef4444"].map((color, i) => (
+                              <div key={i} onClick={() => setZoneColor(i)} style={{ width: 36, height: 36, background: color, borderRadius: "50%", cursor: "pointer", boxShadow: zoneColor === i ? `0 0 0 3px ${color}55` : "none", outline: zoneColor === i ? `2px solid ${color}` : "none", outlineOffset: 2, transition: "all 0.15s" }} />
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Zone Icon */}
+                        <div style={{ border: "1px solid var(--border)", borderRadius: 12, padding: "14px 17px" }}>
+                          <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-muted)", letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: 14 }}>Zone Icon</div>
+                          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                            {([<Building2 size={16} />, <MapPin size={16} />, <Car size={16} />, <Zap size={16} />, <Flag size={16} />, <Store size={16} />] as React.ReactNode[]).map((icon, i) => (
+                              <div key={i} onClick={() => setZoneIcon(i)} style={{ width: 44, height: 44, background: zoneIcon === i ? "linear-gradient(135deg, #dcfce7, #bbf7d0)" : "var(--bg-elevated)", border: `2px solid ${zoneIcon === i ? "#22c55e" : "var(--border)"}`, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: zoneIcon === i ? "#16a34a" : "#94a3b8", transition: "all 0.15s" }}>
+                                {icon}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* ── RIGHT: Zone Details + Alerts ── */}
+                      <div style={{ padding: "14px 24px 14px 20px", overflowY: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
+
+                        {/* Zone Details card */}
+                        <div style={{ border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
+                          <div style={{ height: 29, borderBottom: "1px solid var(--border)", padding: "0 17px", display: "flex", alignItems: "center" }}>
+                            <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.5px" }}>Zone Details</span>
+                          </div>
+                          <div style={{ padding: "12px 17px", display: "flex", flexDirection: "column", gap: 10 }}>
+                            {/* Zone Name */}
+                            <div>
+                              <label style={{ fontSize: 11, color: "#94a3b8", display: "block", marginBottom: 6 }}>ZONE NAME</label>
+                              <input type="text" placeholder="e.g., Dealership Property, Golf Course" value={zoneName} onChange={e => setZoneName(e.target.value)} style={{ width: "100%", height: 38, padding: "0 13px", background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 13, color: "var(--text-primary)", boxSizing: "border-box", fontFamily: "inherit", outline: "none" }} />
+                            </div>
+                            {/* Address */}
+                            <div>
+                              <label style={{ fontSize: 11, color: "#94a3b8", display: "block", marginBottom: 6 }}>ADDRESS OR COORDINATES</label>
+                              <div style={{ display: "flex", gap: 8 }}>
+                                <input type="text" value={zoneAddress} onChange={e => setZoneAddress(e.target.value)} style={{ flex: 1, height: 38, padding: "0 13px", background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 13, color: "var(--text-primary)", fontFamily: "inherit", outline: "none" }} />
+                                <button style={{ height: 38, padding: "0 12px", background: "#3b82f6", border: "none", borderRadius: 8, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, fontFamily: "inherit", flexShrink: 0 }}>
+                                  <Locate size={14} color="#fff" />
+                                  <span style={{ fontSize: 11, fontWeight: 500, color: "#fff", whiteSpace: "nowrap" }}>Use Current</span>
+                                </button>
+                              </div>
+                            </div>
+                            {/* Radius slider */}
+                            <div>
+                              <label style={{ fontSize: 11, color: "#94a3b8", display: "block", marginBottom: 10 }}>RADIUS: {zoneRadius >= 5280 ? "1 mile" : `${zoneRadius} ft`}</label>
+                              <input type="range" min={100} max={5280} value={zoneRadius} onChange={e => setZoneRadius(Number(e.target.value))} style={{ width: "100%", accentColor: "#22c55e" }} />
+                              <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4 }}>
+                                <span style={{ fontSize: 10, color: "#94a3b8" }}>100 ft</span>
+                                <span style={{ fontSize: 10, color: "#94a3b8" }}>1 mile</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Alert Settings card */}
+                        <div style={{ border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
+                          <div style={{ height: 29, borderBottom: "1px solid var(--border)", padding: "0 17px", display: "flex", alignItems: "center" }}>
+                            <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.5px" }}>When Cart Leaves Zone</span>
+                          </div>
+                          <div style={{ display: "flex", flexDirection: "column" }}>
+                            {([
+                              { key: "push" as const,      icon: <Bell size={16} color="#3b82f6" />,    iconBg: "rgba(59,130,246,0.1)",   label: "Push notification" },
+                              { key: "email" as const,     icon: <Mail size={16} color="#22c55e" />,    iconBg: "rgba(34,197,94,0.1)",    label: "Email alert" },
+                              { key: "immobilize" as const,icon: <Lock size={16} color="#ef4444" />,    iconBg: "rgba(239,68,68,0.1)",    label: "Auto-immobilize on breach" },
+                              { key: "siren" as const,     icon: <Volume2 size={16} color="#f59e0b" />, iconBg: "rgba(245,158,11,0.1)",   label: "Trigger siren on breach" },
+                            ] as { key: keyof typeof zoneAlerts; icon: React.ReactNode; iconBg: string; label: string }[]).map((item, i, arr) => (
+                              <div key={item.key} style={{ padding: "10px 17px", borderBottom: i < arr.length - 1 ? "1px solid var(--border)" : "none", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                                <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                                  <div style={{ width: 29, height: 29, background: item.iconBg, borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{item.icon}</div>
+                                  <span style={{ fontSize: 13, color: "var(--text-primary)" }}>{item.label}</span>
+                                </div>
+                                <div onClick={() => setZoneAlerts(p => ({ ...p, [item.key]: !p[item.key] }))} style={{ width: 44, height: 24, background: zoneAlerts[item.key] ? "#22c55e" : "#cbd5e1", borderRadius: 12, position: "relative", cursor: "pointer", transition: "background 0.2s", flexShrink: 0 }}>
+                                  <div style={{ position: "absolute", top: 2, right: zoneAlerts[item.key] ? 2 : "auto", left: zoneAlerts[item.key] ? "auto" : 2, width: 20, height: 20, background: "#fff", borderRadius: "50%", boxShadow: "0 1px 3px rgba(0,0,0,0.2)", transition: "all 0.2s" }} />
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     </div>
 
-                    {/* Modal body */}
-                    <div style={{ overflowY: "auto", padding: 16, flex: 1 }}>
-                      {/* Map preview */}
-                      <div style={{ background: "#e2e8f0", borderRadius: 16, height: 180, marginBottom: 16, position: "relative", overflow: "hidden" }}>
-                        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, #cbd5e1 25%, transparent 25%), linear-gradient(-135deg, #cbd5e1 25%, transparent 25%), linear-gradient(45deg, #cbd5e1 25%, transparent 25%), linear-gradient(-45deg, #cbd5e1 25%, transparent 25%)", backgroundSize: "20px 20px", backgroundPosition: "0 0, 10px 0, 10px -10px, 0px 10px", opacity: 0.3 }} />
-                        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 120, height: 120, border: "3px solid #22c55e", borderRadius: "50%", background: "rgba(34,197,94,0.15)" }} />
-                        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 12, height: 12, background: "#22c55e", borderRadius: "50%", border: "3px solid #fff", boxShadow: "0 2px 8px rgba(0,0,0,0.3)" }} />
-                        <div style={{ position: "absolute", bottom: 12, right: 12, display: "flex", flexDirection: "column", gap: 4 }}>
-                          <button style={{ width: 32, height: 32, background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", fontSize: 18, color: "var(--text-secondary)", display: "flex", alignItems: "center", justifyContent: "center" }}>+</button>
-                          <button style={{ width: 32, height: 32, background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 8, cursor: "pointer", fontSize: 18, color: "var(--text-secondary)", display: "flex", alignItems: "center", justifyContent: "center" }}>−</button>
-                        </div>
-                        <div style={{ position: "absolute", top: 12, left: 12, background: "var(--bg-card)", padding: "6px 10px", borderRadius: 8, fontSize: 11, color: "var(--text-muted)", boxShadow: "0 2px 8px rgba(0,0,0,0.1)", display: "flex", alignItems: "center", gap: 4 }}>
-                          ✥ Drag to adjust
-                        </div>
-                      </div>
-
-                      {/* Zone Name */}
-                      <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 14, padding: 16, marginBottom: 12 }}>
-                        <label style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)", display: "block", marginBottom: 8 }}>ZONE NAME</label>
-                        <input type="text" placeholder="e.g., Dealership, Golf Course, Storage Lot" value={zoneName} onChange={e => setZoneName(e.target.value)} style={{ width: "100%", padding: "12px 14px", background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 10, fontSize: 14, color: "var(--text-primary)", boxSizing: "border-box" }} />
-                      </div>
-
-                      {/* Location */}
-                      <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 14, padding: 16, marginBottom: 12 }}>
-                        <label style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)", display: "block", marginBottom: 8 }}>LOCATION</label>
-                        <div style={{ display: "flex", gap: 8 }}>
-                          <input type="text" placeholder="Enter address or coordinates" value={zoneAddress} onChange={e => setZoneAddress(e.target.value)} style={{ flex: 1, padding: "12px 14px", background: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: 10, fontSize: 14, color: "var(--text-primary)" }} />
-                          <button style={{ width: 44, height: 44, background: "#3b82f6", border: "none", borderRadius: 10, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                            <Locate size={18} color="#fff" />
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Radius slider */}
-                      <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 14, padding: 16, marginBottom: 12 }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                          <label style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)" }}>ZONE RADIUS</label>
-                          <span style={{ fontSize: 14, fontWeight: 700, color: "#16a34a" }}>{zoneRadius >= 5280 ? "1 mile" : `${zoneRadius} ft`}</span>
-                        </div>
-                        <input type="range" min={100} max={5280} value={zoneRadius} onChange={e => setZoneRadius(Number(e.target.value))} style={{ width: "100%", accentColor: "#22c55e" }} />
-                        <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6 }}>
-                          <span style={{ fontSize: 11, color: "var(--text-muted)" }}>100 ft</span>
-                          <span style={{ fontSize: 11, color: "var(--text-muted)" }}>1 mile</span>
-                        </div>
-                      </div>
-
-                      {/* Zone Icon */}
-                      <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 14, padding: 16, marginBottom: 12 }}>
-                        <label style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)", display: "block", marginBottom: 12 }}>ZONE ICON</label>
-                        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                          {[<Building2 size={20} />, <Flag size={20} />, <Warehouse size={20} />, <Car size={20} />, <Store size={20} />, <MapPin size={20} />].map((icon, i) => (
-                            <div key={i} onClick={() => setZoneIcon(i)} style={{ width: 44, height: 44, background: zoneIcon === i ? "linear-gradient(135deg, #dcfce7, #bbf7d0)" : "#f8fafc", border: `2px solid ${zoneIcon === i ? "#22c55e" : "#e2e8f0"}`, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: zoneIcon === i ? "#16a34a" : "#64748b", transition: "all 0.15s" }}>
-                              {icon}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Zone Color */}
-                      <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 14, padding: 16, marginBottom: 12 }}>
-                        <label style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)", display: "block", marginBottom: 12 }}>ZONE COLOR</label>
-                        <div style={{ display: "flex", gap: 10 }}>
-                          {["#22c55e", "#3b82f6", "#8b5cf6", "#f59e0b", "#ef4444"].map((color, i) => (
-                            <div key={i} onClick={() => setZoneColor(i)} style={{ width: 36, height: 36, background: color, borderRadius: "50%", cursor: "pointer", border: `2px solid ${zoneColor === i ? "#0f172a" : "transparent"}`, transition: "border 0.15s" }} />
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Alert settings */}
-                      <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", marginBottom: 16 }}>
-                        <div style={{ padding: "14px 16px", background: "var(--bg-elevated)", borderBottom: "1px solid var(--border)" }}>
-                          <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)" }}>ALERT WHEN CART LEAVES ZONE</span>
-                        </div>
-                        {[
-                          { key: "push" as const, label: "Push notification" },
-                          { key: "email" as const, label: "Email alert" },
-                          { key: "immobilize" as const, label: "Auto-immobilize on breach" },
-                          { key: "siren" as const, label: "Trigger siren on breach", icon: <div style={{ width: 28, height: 28, background: "linear-gradient(135deg, #fef3c7, #fde68a)", borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center" }}><Volume2 size={14} color="#d97706" /></div> },
-                        ].map((item, i) => (
-                          <div key={item.key} style={{ padding: "12px 16px", borderBottom: i < 3 ? "1px solid #f1f5f9" : "none", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                              {item.icon}
-                              <span style={{ fontSize: 14, color: "var(--text-primary)" }}>{item.label}</span>
-                            </div>
-                            <div onClick={() => setZoneAlerts(p => ({ ...p, [item.key]: !p[item.key] }))} style={{ width: 44, height: 24, background: zoneAlerts[item.key] ? "#22c55e" : "#cbd5e1", borderRadius: 12, position: "relative", cursor: "pointer", transition: "background 0.2s" }}>
-                              <div style={{ position: "absolute", top: 2, right: zoneAlerts[item.key] ? 2 : "auto", left: zoneAlerts[item.key] ? "auto" : 2, width: 20, height: 20, background: "var(--bg-card)", borderRadius: "50%", boxShadow: "0 1px 3px rgba(0,0,0,0.2)", transition: "all 0.2s" }} />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Create button */}
-                      <button onClick={() => { setShowAddZone(false); setZoneName(""); handleSave(); }} style={{ width: "100%", padding: 16, background: "linear-gradient(135deg, #22c55e, #16a34a)", border: "none", borderRadius: 14, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxShadow: "0 4px 16px rgba(34,197,94,0.3)" }}>
-                        <Check size={18} /> Create Safe Zone
+                    {/* ── Footer ── */}
+                    <div style={{ height: 75, borderTop: "1px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "flex-end", padding: "0 24px", gap: 12, flexShrink: 0 }}>
+                      <button onClick={() => setShowAddZone(false)} style={{ height: 42, padding: "0 24px", background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 100, fontSize: 13.7, fontWeight: 600, color: "var(--text-primary)", cursor: "pointer", fontFamily: "inherit", boxShadow: "0 1px 3px rgba(15,23,42,0.06)" }}>Cancel</button>
+                      <button onClick={() => { setShowAddZone(false); setZoneName(""); handleSave(); }} style={{ height: 42, padding: "0 24px", background: "linear-gradient(102.57deg, #22c55e 0%, #16a34a 100%)", border: "none", borderRadius: 100, fontSize: 13.6, fontWeight: 600, color: "#fff", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 8, boxShadow: "0 2px 8px rgba(22,163,74,0.2)" }}>
+                        <MapPin size={16} color="#fff" /> Create Safe Zone
                       </button>
                     </div>
                   </div>
@@ -973,7 +978,7 @@ export default function SettingsSection() {
                 </div>
                 <div style={{ padding: 0 }}>
                   {STAFF_MEMBERS.map((m, i) => (
-                    <div key={i} onClick={m.isOwner ? undefined : () => { setStaffModalRole(m.role.toLowerCase()); setStaffModal({ open: true, name: m.name, role: m.role, color: m.avatarBg, initials: m.initials, email: m.email, avatarColor: m.avatarColor }); }} style={{ display: "flex", alignItems: "center", padding: 16, borderBottom: i < STAFF_MEMBERS.length - 1 ? "1px solid #e2e8f0" : "none", cursor: m.isOwner ? "default" : "pointer", transition: "background 0.15s" }} onMouseOver={e => { if (!m.isOwner) (e.currentTarget as HTMLDivElement).style.background = "#f8fafc"; }} onMouseOut={e => { (e.currentTarget as HTMLDivElement).style.background = "transparent"; }}>
+                    <div key={i} onClick={m.isOwner ? undefined : () => { setStaffModalRole(m.role.toLowerCase()); setStaffModal({ open: true, name: m.name, role: m.role, color: m.avatarBg, initials: m.initials, email: m.email, avatarColor: m.avatarColor }); }} style={{ display: "flex", alignItems: "center", padding: 16, borderBottom: i < STAFF_MEMBERS.length - 1 ? "1px solid var(--border)" : "none", cursor: m.isOwner ? "default" : "pointer", transition: "background 0.15s" }} onMouseOver={e => { if (!m.isOwner) (e.currentTarget as HTMLDivElement).style.background = "var(--bg-elevated)"; }} onMouseOut={e => { (e.currentTarget as HTMLDivElement).style.background = "transparent"; }}>
                       <div style={{ width: 48, height: 48, background: m.avatarBg, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 16, color: m.avatarColor, marginRight: 14, flexShrink: 0 }}>{m.initials}</div>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontWeight: 600, fontSize: 15, color: "var(--text-primary)" }}>{m.name}</div>
@@ -1018,7 +1023,7 @@ export default function SettingsSection() {
                     { role: "Technician", bg: "#f59e0b", color: "#000", desc: "Install devices & handle service requests" },
                     { role: "View Only", bg: "#64748b", color: "#fff", desc: "Can only view dashboard & fleet status" },
                   ].map((r, i) => (
-                    <div key={r.role} style={{ padding: "14px 16px", borderBottom: i < 3 ? "1px solid #e2e8f0" : "none" }}>
+                    <div key={r.role} style={{ padding: "14px 16px", borderBottom: i < 3 ? "1px solid var(--border)" : "none" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
                         <span style={{ background: r.bg, color: r.color, padding: "3px 10px", borderRadius: 10, fontSize: 11, fontWeight: 600 }}>{r.role}</span>
                       </div>

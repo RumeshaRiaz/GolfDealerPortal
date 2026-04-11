@@ -84,11 +84,7 @@ export default function DealerSidebar({ onFeatureRequest }: Props) {
             <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Owner</div>
           </div>
         </div>
-        <button
-          style={{ width: "100%", padding: "10px 12px", background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 8, color: "var(--text-secondary)", fontSize: 13, fontWeight: 500, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, transition: "all 0.15s", fontFamily: "var(--font-main)" }}
-          onMouseOver={(e) => { e.currentTarget.style.background = "var(--danger-bg)"; e.currentTarget.style.color = "var(--danger)"; e.currentTarget.style.borderColor = "var(--danger)"; }}
-          onMouseOut={(e) => { e.currentTarget.style.background = "var(--bg-card)"; e.currentTarget.style.color = "var(--text-secondary)"; e.currentTarget.style.borderColor = "var(--border)"; }}
-        >
+        <button className="sidebar-signout">
           <LogOut size={14} /> Sign Out
         </button>
       </div>

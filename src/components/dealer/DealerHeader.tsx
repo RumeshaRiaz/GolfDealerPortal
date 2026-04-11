@@ -158,7 +158,7 @@ export default function DealerHeader({ onAddCart }: { onAddCart?: () => void }) 
                 ))}
               </div>
               <div className="notif-dropdown-footer">
-                <button className="notif-view-all">View All Notifications</button>
+                <button className="notif-view-all" onClick={() => { alert("Opening all notifications... This would navigate to the full notification center with complete history."); setShowNotifs(false); }}>View All Notifications</button>
                 <button className="notif-settings-link" onClick={() => { setSection("settings"); setShowNotifs(false); }}>
                   <Settings size={14} />
                   Settings
