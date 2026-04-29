@@ -1,5 +1,9 @@
 "use client";
 import { useState } from "react";
+import dynamic from "next/dynamic";
+import { useDealer } from "@/context/DealerContext";
+
+const SafeZoneMap = dynamic(() => import("./SafeZoneMap"), { ssr: false });
 import {
   MapPin, Plus, Building2, Flag, Edit2, Bell, Car, Upload, Save, Lock, Shield,
   Info, Smartphone, Wrench, RefreshCw, AlertTriangle, Package, UserPlus, BatteryLow, Moon,
@@ -88,7 +92,10 @@ function Toggle({ on, onToggle, color = "#22c55e" }: { on: boolean; onToggle: ()
 
 /* ─── MAIN COMPONENT ────────────────────────────────────────── */
 export default function SettingsSection() {
-  const [tab, setTab] = useState("profile");
+  const { settingsTab, setSettingsTab } = useDealer();
+  const [tab, setTab] = useState(settingsTab);
+
+  const handleSetTab = (t: string) => { setTab(t); setSettingsTab(t); };
   const [billingTab, setBillingTab] = useState("payouts");
   const [zones, setZones] = useState<Zone[]>(ZONES);
   const [saved, setSaved] = useState(false);
@@ -233,7 +240,7 @@ export default function SettingsSection() {
         <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 16, height: "fit-content", overflow: "hidden" }}>
           <div style={{ padding: 12 }}>
             {NAV_ITEMS.map(t => (
-              <button key={t.key} onClick={() => setTab(t.key)} style={{ width: "100%", padding: "11px 16px", display: "flex", alignItems: "center", gap: 10, background: tab === t.key ? "linear-gradient(135deg, #10b981, #059669)" : "transparent", color: tab === t.key ? "#fff" : "#64748b", border: "none", borderRadius: 10, cursor: "pointer", fontFamily: "var(--font-main)", fontSize: 13, fontWeight: tab === t.key ? 600 : 500, textAlign: "left", transition: "all 0.15s", marginBottom: 2 }}>
+              <button key={t.key} onClick={() => handleSetTab(t.key)} style={{ width: "100%", padding: "11px 16px", display: "flex", alignItems: "center", gap: 10, background: tab === t.key ? "linear-gradient(135deg, #10b981, #059669)" : "transparent", color: tab === t.key ? "#fff" : "#64748b", border: "none", borderRadius: 10, cursor: "pointer", fontFamily: "var(--font-main)", fontSize: 13, fontWeight: tab === t.key ? 600 : 500, textAlign: "left", transition: "all 0.15s", marginBottom: 2 }}>
                 {t.label}
               </button>
             ))}
@@ -378,21 +385,9 @@ export default function SettingsSection() {
                 <div style={{ padding: 16 }}>
                   <div style={{ fontSize: 13, color: "var(--text-muted)", marginBottom: 16 }}>Define safe zones that apply to all fleet carts. Get alerted when any cart leaves these boundaries.</div>
                   {/* Map Preview */}
-                  <div style={{ height: 200, background: "linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%)", borderRadius: 16, position: "relative", overflow: "hidden", border: "1px solid #bae6fd", marginBottom: 16 }}>
-                    <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(59,130,246,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.1) 1px, transparent 1px)", backgroundSize: "30px 30px" }} />
-                    <div style={{ position: "absolute", top: "25%", left: "20%", width: 90, height: 90, border: "3px dashed #22c55e", borderRadius: "50%", background: "rgba(34,197,94,0.15)" }} />
-                    <div style={{ position: "absolute", top: "35%", left: "50%", width: 110, height: 110, border: "3px dashed #3b82f6", borderRadius: "50%", background: "rgba(59,130,246,0.12)" }} />
-                    <div style={{ position: "absolute", top: "30%", left: "28%", width: 22, height: 22, background: "linear-gradient(135deg, #22c55e, #16a34a)", borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", boxShadow: "0 2px 8px rgba(34,197,94,0.4)", border: "2px solid #fff" }} />
-                    <div style={{ position: "absolute", top: "50%", left: "60%", width: 22, height: 22, background: "linear-gradient(135deg, #3b82f6, #1d4ed8)", borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", boxShadow: "0 2px 8px rgba(59,130,246,0.4)", border: "2px solid #fff" }} />
-                    <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", gap: 8 }}>
-                      <div style={{ background: "rgba(255,255,255,0.95)", padding: "5px 10px", borderRadius: 6, fontSize: 11, color: "#16a34a", fontWeight: 600, display: "flex", alignItems: "center", gap: 4, border: "1px solid #dcfce7" }}>
-                        <div style={{ width: 8, height: 8, background: "#22c55e", borderRadius: "50%" }} /> Dealership
-                      </div>
-                      <div style={{ background: "rgba(255,255,255,0.95)", padding: "5px 10px", borderRadius: 6, fontSize: 11, color: "#1d4ed8", fontWeight: 600, display: "flex", alignItems: "center", gap: 4, border: "1px solid #dbeafe" }}>
-                        <div style={{ width: 8, height: 8, background: "#3b82f6", borderRadius: "50%" }} /> Golf Course
-                      </div>
-                    </div>
-                    <div style={{ position: "absolute", top: 10, right: 10, background: "rgba(255,255,255,0.95)", padding: "6px 12px", borderRadius: 8, fontSize: 12, color: "#0f172a", fontWeight: 600, display: "flex", alignItems: "center", gap: 6, border: "1px solid #e2e8f0" }}>
+                  <div style={{ height: 200, borderRadius: 16, overflow: "hidden", border: "1px solid #bae6fd", marginBottom: 16, position: "relative" }}>
+                    <SafeZoneMap height={200} zoom={12} />
+                    <div style={{ position: "absolute", top: 10, right: 10, zIndex: 1000, background: "rgba(255,255,255,0.95)", padding: "6px 12px", borderRadius: 8, fontSize: 12, color: "#0f172a", fontWeight: 600, display: "flex", alignItems: "center", gap: 6, border: "1px solid #e2e8f0", pointerEvents: "none" }}>
                       <Car size={14} color="#22c55e" /> 47 carts in zones
                     </div>
                   </div>
@@ -701,23 +696,18 @@ export default function SettingsSection() {
                       <div style={{ padding: "14px 20px 14px 24px", borderRight: "1px solid var(--border)", overflowY: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
 
                         {/* Map Preview */}
-                        <div style={{ background: "#1e293b", borderRadius: 12, height: 230, position: "relative", overflow: "hidden", flexShrink: 0 }}>
-                          {/* Checkerboard pattern */}
-                          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, #334155 25%, transparent 25%), linear-gradient(225deg, #334155 25%, transparent 25%), linear-gradient(45deg, #334155 25%, transparent 25%), linear-gradient(315deg, #334155 25%, transparent 25%)", backgroundSize: "20px 20px", backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0px", opacity: 0.2 }} />
-                          {/* Zone circle */}
-                          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 140, height: 140, background: "rgba(34,197,94,0.2)", border: "3px solid #22c55e", borderRadius: "50%" }} />
-                          {/* Center dot */}
-                          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 14, height: 14, background: "#22c55e", border: "3px solid #fff", borderRadius: "50%", boxShadow: "0 2px 8px rgba(0,0,0,0.3)" }} />
-                          {/* Drag label */}
-                          <div style={{ position: "absolute", top: 12, left: 12, background: "#fff", borderRadius: 8, padding: "4px 10px", boxShadow: "0 2px 8px rgba(0,0,0,0.2)", display: "flex", alignItems: "center", gap: 5 }}>
-                            <Locate size={12} color="#94a3b8" />
-                            <span style={{ fontSize: 11, color: "#94a3b8", fontFamily: "inherit" }}>Drag to position</span>
-                          </div>
-                          {/* Zoom buttons */}
-                          <div style={{ position: "absolute", bottom: 12, right: 12, display: "flex", flexDirection: "column", gap: 4 }}>
-                            <button style={{ width: 32, height: 32, background: "#fff", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 8, cursor: "pointer", fontSize: 18, color: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "inherit" }}>+</button>
-                            <button style={{ width: 32, height: 32, background: "#fff", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 8, cursor: "pointer", fontSize: 18, color: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "inherit" }}>−</button>
-                          </div>
+                        <div style={{ borderRadius: 12, height: 230, overflow: "hidden", flexShrink: 0, position: "relative" }}>
+                          <SafeZoneMap
+                            zones={[]}
+                            height={230}
+                            zoom={14}
+                            center={[27.9430, -82.4610]}
+                            showAddZonePin
+                            addZoneLat={27.9430}
+                            addZoneLng={-82.4610}
+                            addZoneRadius={zoneRadius}
+                            addZoneColor={["#22c55e","#3b82f6","#8b5cf6","#f59e0b","#ef4444"][zoneColor]}
+                          />
                         </div>
 
                         {/* Zone Color */}

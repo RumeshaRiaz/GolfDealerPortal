@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import dynamic from "next/dynamic";
+const SafeZoneMap = dynamic(() => import("./SafeZoneMap"), { ssr: false });
 import {
   Tag, CalendarClock, Car, Bell, Target, MapPin, Gauge, BatteryLow, Moon,
   Lock, Unlock, Volume2, Radar, Route, Send, XCircle, Activity, BatteryCharging,
@@ -223,10 +225,8 @@ function SettingsModal({ cart, onClose, onToast }: Omit<Props, "modal">) {
                 <span style={{ fontSize: 11, color: "#16a34a", fontWeight: 500, background: "rgba(34,197,94,0.15)", padding: "4px 10px", borderRadius: 20 }}>Active</span>
               </div>
               {/* Mini map */}
-              <div style={{ height: 100, background: "linear-gradient(135deg,#1a4a3a,#0f2e25)", position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(74,222,128,0.1) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,0.1) 1px,transparent 1px)", backgroundSize: "20px 20px" }} />
-                <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 60, height: 60, border: "2px dashed #4ade80", borderRadius: "50%", opacity: 0.6 }} />
-                <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 8, height: 8, background: "#3b82f6", borderRadius: "50%" }} />
+              <div style={{ height: 100, overflow: "hidden" }}>
+                <SafeZoneMap zones={[]} height={100} zoom={15} center={[27.9506, -82.4572]} showAddZonePin addZoneLat={27.9506} addZoneLng={-82.4572} addZoneRadius={radius * 0.3} addZoneColor="#22c55e" />
               </div>
               <Row label="Zone Name">
                 <input defaultValue="Dealership Lot" style={{ ...S, width: 130, textAlign: "right" }} />

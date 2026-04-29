@@ -15,7 +15,7 @@ interface Props {
 }
 
 export default function DashboardSection({ openModal, onAddCart }: Props) {
-  const { setSection } = useDealer();
+  const { setSection, setSettingsTab } = useDealer();
 
   return (
     <div id="dealer-dashboard-wrap">
@@ -52,7 +52,7 @@ export default function DashboardSection({ openModal, onAddCart }: Props) {
             <div style={{ fontSize: 20, fontWeight: 700, color: "#fff" }}>2</div>
             <div style={{ fontSize: 10, color: "#a5b4fc", textTransform: "uppercase" }}>Exempt</div>
           </div>
-          <button onClick={() => setSection("settings")} style={{ background: "rgba(139,92,246,0.2)", border: "1px solid rgba(139,92,246,0.4)", color: "#c7d2fe", padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 500, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "var(--font-main)" }}>
+          <button onClick={() => { setSettingsTab("fleet"); setSection("settings"); }} style={{ background: "rgba(139,92,246,0.2)", border: "1px solid rgba(139,92,246,0.4)", color: "#c7d2fe", padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 500, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6, fontFamily: "var(--font-main)" }}>
             <Settings size={14} /> Configure
           </button>
         </div>

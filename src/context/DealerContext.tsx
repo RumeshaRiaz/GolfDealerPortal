@@ -21,6 +21,8 @@ interface DealerContextType {
   setSection: (s: DealerSection) => void;
   sidebarOpen: boolean;
   setSidebarOpen: (v: boolean) => void;
+  settingsTab: string;
+  setSettingsTab: (tab: string) => void;
 }
 
 const DealerContext = createContext<DealerContextType | null>(null);
@@ -28,6 +30,7 @@ const DealerContext = createContext<DealerContextType | null>(null);
 export function DealerProvider({ children }: { children: React.ReactNode }) {
   const [activeSection, setActiveSection] = useState<DealerSection>("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [settingsTab, setSettingsTab] = useState("profile");
 
   const setSection = (s: DealerSection) => {
     setActiveSection(s);
@@ -35,7 +38,7 @@ export function DealerProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <DealerContext.Provider value={{ activeSection, setSection, sidebarOpen, setSidebarOpen }}>
+    <DealerContext.Provider value={{ activeSection, setSection, sidebarOpen, setSidebarOpen, settingsTab, setSettingsTab }}>
       {children}
     </DealerContext.Provider>
   );
